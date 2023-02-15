@@ -38,6 +38,6 @@ fn main() {
 ```
 
 Now we can render a filled square, but this comes at the cost of slower execution.<br>
-This is something to look out for when using any function ending with "filled", they might let you render a solid rectangle at a performance cost.<br>
+This is something to look out for when using any function ending with "filled", they might let you render a solid shape, but at a significant performance cost.<br>
 
 ## To be continued!
