@@ -29,6 +29,7 @@ An example program that renders a 300x300 square looks like this:
 use midas_vga::graphics;
 use vga::colors::Color16;
 
+// Main function
 fn main() {
     // Initialize the graphics mode
     graphics::init();
