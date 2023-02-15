@@ -20,6 +20,7 @@ fn main() {
 }
 ```
 
+## Rendering a filled rectangle
 The code above renders a square at position (10, 10) and size (50, 50).<br>
 Unfortunately the square is hollow, but we can change that!<br>
 ```rs
