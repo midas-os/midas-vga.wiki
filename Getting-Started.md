@@ -22,7 +22,7 @@ In this window you can display sprites, text, shapes and more!<br>
 
 # Rendering something
 In order to actually get something onto the screen we'll have to specify that in our program.<br>
-We can render a rectangle using one of the built-in functions of ``midas_vga::graphics``, ``draw_rect``.<br>
+We can render a rectangle using one of the built-in functions in ``midas_vga::graphics``, ``draw_rect``.<br>
 An example program that renders a 300x300 square looks like this:
 ```rs
 // Include Graphics File & Color File from midas_vga and vga library
