@@ -1,9 +1,9 @@
 # Initializing the library
-To get started with ``midas-vga`` you'll have to add it to your Rust Project.<br>
+To get started with ``midas_vga`` you'll have to add it to your Rust Project.<br>
 Add the following text into your ``Cargo.toml`` file:
 ```cargo
 [dependencies]
-midas-vga = "0.1.1"
+midas_vga = "0.1.1"
 ```
 Afterwards, open a file such as ``main.rs`` and initialize the graphics or text mode.<br>
 This can be done with the following code:
