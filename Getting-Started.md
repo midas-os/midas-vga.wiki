@@ -11,8 +11,7 @@ This can be done with the following code:
 use midas_vga::graphics;
 
 fn main() {
-    let mode = graphics::GraphicsMode::Graphics640x480x16;
-    graphics::init(mode);
+    graphics::init();
 }
 ```
 When you now run your code you'll see that your emulator, for example qemu, will display a 640x480 window.<br>
@@ -27,8 +26,7 @@ use midas_vga::graphics;
 use vga::colors::Color16;
 
 fn main() {
-    let mode = graphics::GraphicsMode::Graphics640x480x16;
-    graphics::init(mode);
+    graphics::init();
     graphics::draw_rect((0, 0), (300, 300), Color16::White);
 }
 ```
