@@ -5,12 +5,15 @@ Add the following text into your ``Cargo.toml`` file:
 [dependencies]
 midas-vga = "0.1.1"
 ```
-Afterwards open a file such as ``main.rs`` and initialize the graphics mode.<br>
+Afterwards, open a file such as ``main.rs`` and initialize the graphics mode.<br>
 This can be done with the following code:
 ```rs
+// Include Graphics File from midas_vga
 use midas_vga::graphics;
 
+// Main function
 fn main() {
+    // Initialize the graphics mode
     graphics::init();
 }
 ```
@@ -22,6 +25,7 @@ In order to actually get something onto the screen we'll have to specify that in
 We can render a rectangle using one of the built-in functions of ``midas_vga::graphics``, ``draw_rect``.<br>
 An example program that renders a 300x300 square looks like this:
 ```rs
+// Include Graphics File & Color File from midas_vga and vga library
 use midas_vga::graphics;
 use vga::colors::Color16;
 
