@@ -4,6 +4,7 @@ Add the following text into your ``Cargo.toml`` file:
 ```cargo
 [dependencies]
 midas_vga = "0.1.1"
+vga = "0.2.7"
 ```
 Afterwards, open a file such as ``main.rs`` and initialize the graphics or text mode.<br>
 This can be done with the following code:
