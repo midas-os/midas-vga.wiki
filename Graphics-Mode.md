@@ -55,7 +55,7 @@ fn main() {
     graphics::init();
 
     // Draw filled square in the center of screen with size (50, 50)
-    graphics::draw_rect_filled((50, 50), Color16::Blue);
+    graphics::draw_centered_rect((50, 50), Color16::Blue);
 }
 ```
 
