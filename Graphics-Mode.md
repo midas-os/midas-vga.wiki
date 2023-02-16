@@ -2,7 +2,7 @@
 This section of the Wiki covers the basics of using Graphics Mode, if you haven't already learnt how to initialize the library check out the [Getting Started Guide](https://github.com/midas-os/midas-vga/wiki/Getting-Started)!<br>
 <br>
 ## Rendering an empty rectangle
-Rectangles are one of common shapes, and rendering them is essential for a graphics library.<br>
+Rectangles are one of the most common shapes, and rendering them is essential for a graphics library.<br>
 As expected, ``midas_vga`` has a simple method to render hollow and filled rectangles.<br>
 
 ```rs
