@@ -3,20 +3,24 @@ This section of the Wiki covers the basics of using Graphics Mode, if you haven'
 <br>
 ## Rendering an empty rectangle
 Rectangles are one of the most common shapes, and rendering them is essential for a graphics library.<br>
-As expected, ``midas_vga`` has a simple method to render them.<br>
+As expected, ``midas_vga`` provides a simple way to render them.<br>
 
 ```rs
 // Include required files
-use midas_vga::graphics;
+use midas_vga::graphics::*;
+use midas_vga::shapes::*;
 use vga::colors::Color16;
 
 // Main function
 fn main() {
-    // Initialize the graphic mode
-    graphics::init();
+    // Initialize graphics mode
+    init();
 
-    // Draw square at (10, 10) with a size of (50, 50)
-    graphics::draw_rect((10, 10), (50, 50), Color16::Blue);
+    // Create rectangle
+    let rectangle = Shape::rectangle((0, 0), (100, 100));
+
+    // Draw rectangle
+    draw_shape(&rectangle, Color16::White);
 }
 ```
 
@@ -25,60 +29,75 @@ The code above renders a square at position (10, 10) and size (50, 50).<br>
 Unfortunately the square is hollow, but we can change that!<br>
 ```rs
 // Include required files
-use midas_vga::graphics;
+use midas_vga::graphics::*;
+use midas_vga::shapes::*;
 use vga::colors::Color16;
 
 // Main function
 fn main() {
-    // Initialize the graphic mode
-    graphics::init();
+    // Initialize graphics mode
+    init();
 
-    // Draw filled square at (10, 10) with a size of (50, 50)
-    graphics::draw_rect_filled((10, 10), (50, 50), Color16::Blue);
+    // Create rectangle
+    let rectangle = Shape::rectangle((0, 0), (100, 100));
+
+    // Draw rectangle
+    draw_shape_filled(&rectangle, Color16::White);
 }
 ```
 
-Now we can render a filled square, but this comes at the cost of slower execution.<br>
+Now we can render a filled rectangle, but this comes at the cost of slower execution.<br>
 This is something to look out for when using any function ending with "filled", they might let you render a solid shape but at a significant performance cost.<br>
 
 ## Advanced rectangle functions
-If you want to center a rectangle on a screen just using its size you can use the ``draw_centered_rect`` function.
+If you want to center a rectangle on the screen, we can do that by using ``midas_vga::math``!<br>
 Example Code:
 ```rs
 // Include required files
-use midas_vga::graphics;
+use midas_vga::graphics::*;
+use midas_vga::math::*;
+use midas_vga::shapes::*;
 use vga::colors::Color16;
 
 // Main function
 fn main() {
-    // Initialize the graphic mode
-    graphics::init();
+    // Initialize graphics mode
+    init();
 
-    // Draw filled square in the center of screen with size (50, 50)
-    graphics::draw_centered_rect((50, 50), Color16::Blue);
+    // Calculate rectangle start and end points
+    let rect_size = (100, 100);
+    let rect_start = calculate_centered_rect(rect_size);
+    let rect_end = calculate_rect_end_point(rect_start, rect_size);
+    
+    // Create rectangle
+    let rect = Shape::rectangle(rect_start, rect_end);
+
+    // Draw rectangle
+    draw_shape(&rect, Color16::White);
 }
 ```
 
-## What about circles?
-We can draw rectangles, but what about another common shape? The circle.<br>
-Luckily ``midas_vga`` provides an easy way to draw them!<br>
-You can use the following function to draw a circle:
+## Let's draw a circle!
+Like with the rectangle, we can use the shape class to construct a circle!<br>
+Example code:
 ```rs
 // Include required files
-use midas_vga::graphics;
+use midas_vga::graphics::*;
+use midas_vga::shapes::*;
 use vga::colors::Color16;
 
 // Main function
 fn main() {
-    // Initialize the graphic mode
-    graphics::init();
+    // Initialize graphics mode
+    init();
 
-    // Draw hollow circle at (10, 10) with a radius of 50
-    graphics::draw_circle((10, 10), 50, Color16::Blue);
+    // Create circle at (320, 240) with a radius of 100
+    let circle = Shape::circle((320, 240), 100);
+
+    // Draw circle
+    draw_shape(&circle, Color16::White);
 }
 ```
-
-The same goes for drawing a filled circle, we just need to add the "_filled" suffix to the function to draw one!
 
 ## Drawing Text
 ### Function collection
