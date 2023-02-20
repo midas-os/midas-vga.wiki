@@ -9,7 +9,6 @@ As expected, ``midas_vga`` provides a simple way to render them.<br>
 // Include required files
 use midas_vga::graphics::*;
 use midas_vga::shapes::*;
-use vga::colors::Color16;
 
 // Main function
 fn main() {
@@ -20,7 +19,7 @@ fn main() {
     let rectangle = Shape::rectangle((0, 0), (100, 100));
 
     // Draw rectangle
-    draw_shape(&rectangle, Color16::White);
+    draw_shape(&rectangle, 0xF); // 0xF -> White
 }
 ```
 
@@ -31,7 +30,6 @@ Unfortunately the square is hollow, but we can change that!<br>
 // Include required files
 use midas_vga::graphics::*;
 use midas_vga::shapes::*;
-use vga::colors::Color16;
 
 // Main function
 fn main() {
@@ -42,7 +40,7 @@ fn main() {
     let rectangle = Shape::rectangle((0, 0), (100, 100));
 
     // Draw rectangle
-    draw_shape_filled(&rectangle, Color16::White);
+    draw_shape_filled(&rectangle, 0xF); // 0xF -> White
 }
 ```
 
@@ -57,7 +55,6 @@ Example Code:
 use midas_vga::graphics::*;
 use midas_vga::math::*;
 use midas_vga::shapes::*;
-use vga::colors::Color16;
 
 // Main function
 fn main() {
@@ -73,7 +70,7 @@ fn main() {
     let rect = Shape::rectangle(rect_start, rect_end);
 
     // Draw rectangle
-    draw_shape(&rect, Color16::White);
+    draw_shape(&rect, 0xF); // 0xF -> White
 }
 ```
 
@@ -84,7 +81,6 @@ Example code:
 // Include required files
 use midas_vga::graphics::*;
 use midas_vga::shapes::*;
-use vga::colors::Color16;
 
 // Main function
 fn main() {
@@ -95,7 +91,7 @@ fn main() {
     let circle = Shape::circle((320, 240), 100);
 
     // Draw circle
-    draw_shape(&circle, Color16::White);
+    draw_shape(&circle, 0xF); // 0xF -> White
 }
 ```
 
@@ -106,8 +102,8 @@ The collection consists of the following functions:
 ```rs
 write_str(position: Point<usize>, string: &str, color: Color16);
 write_str_centered(bounds_start: Point<usize>, bounds_end: Point<usize>, string: &str, color: Color16);
-write_str_centered_x(bounds_start: Point<usize>, bounds_end: Point<usize>, y: usize, string: &str, color: Color16);
-write_str_centered_y(bounds_start: Point<usize>, bounds_end: Point<usize>, x: usize, string: &str, color: Color16);
+write_str_centered_x(bounds_start: Point<usize>, bounds_end: Point<usize>, y: usize, string: &str, color: u8);
+write_str_centered_y(bounds_start: Point<usize>, bounds_end: Point<usize>, x: usize, string: &str, color: u8);
 ```
 
 ### Implementations
