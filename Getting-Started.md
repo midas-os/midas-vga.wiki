@@ -3,7 +3,7 @@ To get started with ``midas_vga`` you'll have to add it to your Rust Project.<br
 Add the following text into your ``Cargo.toml`` file:
 ```cargo
 [dependencies]
-midas_vga = "0.1.1"
+midas_vga = "0.1.6"
 vga = "0.2.7"
 ```
 Afterwards, open a file such as ``main.rs`` and initialize the graphics or text mode.<br>
